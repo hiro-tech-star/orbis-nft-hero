@@ -1,7 +1,7 @@
 import {Menu, X} from "lucide-react";
 import {useEffect, useRef, useState} from "react";
+import {siteConfig} from "./siteConfig";
 
-const NAV_ITEMS = ["Device", "Real Stories", "Science", "Plans", "Reach Us"];
 const SENSITIVITY = 0.8;
 
 function Logo() {
@@ -12,7 +12,7 @@ function Logo() {
       viewBox="0 0 256 256"
       fill="#111111"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Orbis.Nft"
+      aria-label={siteConfig.siteName}
     >
       <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z" />
     </svg>
@@ -35,7 +35,7 @@ function FallbackBackground() {
       {stars.map((star) => (
         <span
           key={star.id}
-          className="absolute rounded-full bg-cream animate-[star-pulse_2.8s_ease-in-out_infinite]"
+          className="absolute animate-[star-pulse_2.8s_ease-in-out_infinite] rounded-full bg-cream"
           style={{
             left: star.left,
             top: star.top,
@@ -57,6 +57,10 @@ function App() {
   const hasDurationRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [videoAvailable, setVideoAvailable] = useState(true);
+
+  useEffect(() => {
+    document.title = siteConfig.siteName;
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -158,13 +162,13 @@ function App() {
       <nav className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
         <button
           className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-lg"
-          aria-label="Orbis.Nft home"
+          aria-label={`${siteConfig.siteName} home`}
         >
           <Logo />
         </button>
 
         <div className="absolute left-1/2 hidden -translate-x-1/2 rounded-full bg-gray-900 px-2 py-1.5 md:flex">
-          {NAV_ITEMS.map((item, index) => (
+          {siteConfig.navItems.map((item, index) => (
             <button
               key={item}
               className={
@@ -180,7 +184,7 @@ function App() {
 
         <button className="hidden items-center gap-2 rounded-full bg-gray-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-700 md:flex">
           <span className="h-2 w-2 rounded-full bg-green-400" />
-          Reserve Yours
+          {siteConfig.ctaLabel}
         </button>
 
         <button
@@ -194,7 +198,7 @@ function App() {
 
       {menuOpen ? (
         <div className="fixed left-0 right-0 top-0 z-40 flex flex-col gap-1 bg-white px-5 pb-6 pt-16 shadow-lg md:hidden">
-          {NAV_ITEMS.map((item) => (
+          {siteConfig.navItems.map((item) => (
             <button
               key={item}
               className="border-b border-gray-100 py-3 text-left text-base font-medium text-gray-800 transition-colors hover:text-gray-500"
@@ -205,7 +209,7 @@ function App() {
           ))}
           <button className="mt-4 flex items-center justify-center gap-2 rounded-full bg-gray-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-700">
             <span className="h-2 w-2 rounded-full bg-green-400" />
-            Reserve Yours
+            {siteConfig.ctaLabel}
           </button>
         </div>
       ) : null}
@@ -214,17 +218,20 @@ function App() {
         <div className="flex flex-1 items-end px-6 pb-16 sm:pb-20 lg:px-12 lg:pb-24">
           <div className="relative max-w-[780px] lg:ml-12">
             <h1 className="font-grotesk text-[40px] uppercase leading-[1.05] text-cream sm:text-[60px] sm:leading-[1] md:text-[75px] md:leading-[1] lg:text-[90px] lg:leading-[1]">
-              地球を超えて
-              <br />
-              そして{'( '}その{' )'}馴染みの
-              <br />
-              境界を
+              {siteConfig.heroTitle.split("\n").map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </h1>
+            <p className="mt-5 max-w-[560px] text-base font-medium leading-7 text-cream/85 sm:text-lg">
+              {siteConfig.catchcopy}
+            </p>
             <span
               className="absolute -right-4 top-0 -rotate-1 font-condiment text-[24px] text-neon opacity-90 sm:right-0 sm:top-2 sm:text-[32px] md:right-4 md:top-4 md:text-[40px] lg:text-[48px]"
               style={{mixBlendMode: "exclusion"}}
             >
-              Nftコレクション
+              {siteConfig.accentLabel}
             </span>
           </div>
         </div>
